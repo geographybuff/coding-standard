@@ -67,4 +67,15 @@ class Whatever
 
 	}
 
+	/**
+	 * x - y"
+	 * z - m"
+	 *
+	 * @param string $a
+	 * @param string $b
+	 */
+	public function quotesOnMultipleLines($a, $b)
+	{
+	}
+
 }

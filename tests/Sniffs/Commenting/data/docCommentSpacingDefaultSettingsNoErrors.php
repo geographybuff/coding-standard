@@ -63,4 +63,28 @@ class Whatever
 	{
 	}
 
+	/**
+	 * `"= "`
+	 * a
+	 * "
+	 *
+	 * @package foo
+	 */
+	public function quotesOnMultipleLines()
+	{
+	}
+
+	/**
+	 * "
+	 * "
+	 * "
+	 * "
+	 *
+	 * @param int $timeout
+	 *   X
+	 */
+	public function multipleQuotesOnMultipleLines($timeout)
+	{
+	}
+
 }

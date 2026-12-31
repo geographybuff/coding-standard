@@ -9,6 +9,7 @@ use PHPStan\PhpDocParser\Ast\PhpDoc\PhpDocNode;
 use PHPStan\PhpDocParser\Parser\TokenIterator;
 use function count;
 use function strlen;
+use function substr_count;
 use function trim;
 use const T_DOC_COMMENT_STRING;
 
@@ -58,7 +59,9 @@ class ParsedDocComment
 	{
 		$tokens = $phpcsFile->getTokens();
 
-		$tagStartLine = $tokens[$this->openPointer]['line'] + $node->getAttribute('startLine') - 1;
+		// Attribute::START_LINE is wrong after a quoted string with line breaks, because the lexer does not count them
+		$contentBeforeNode = $this->tokens->getContentBetween(0, $node->getAttribute(Attribute::START_INDEX));
+		$tagStartLine = $tokens[$this->openPointer]['line'] + substr_count($contentBeforeNode, "\n");
 
 		$searchPointer = $this->openPointer + 1;
 		for ($i = $this->openPointer + 1; $i < $this->closePointer; $i++) {

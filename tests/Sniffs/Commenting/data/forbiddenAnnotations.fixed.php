@@ -58,4 +58,15 @@ class Foo
 	{
 	}
 
+	/**
+	 * Returns "the
+	 * full" name.
+	 *
+	 * @link https://www.slevomat.cz
+	 * @return string
+	 */
+	public function quotesOnMultipleLines()
+	{
+	}
+
 }
